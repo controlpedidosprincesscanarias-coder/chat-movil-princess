@@ -52,7 +52,7 @@ App Android (Kotlin + Jetpack Compose, minSdk 26, targetSdk 35) con el chat de C
 **Después de fusionar:** las apps de Render se despliegan solas (pedir que confirme «Live», o revisar el log si lo pega). Las de Windows y Android esperan a que Víctor lance la compilación y publique el borrador. Recordar las migraciones SQL que haya que aplicar a mano y anotar lo que quede pendiente (pruebas del lunes, logs que va a mandar…) en el apartado de pendientes del repositorio.
 
 ## Reglas
-1. **Contrato con el servidor:** login en `CONTROL_PEDIDOS_URL/api/bridge/login`, cookie reenviada a `CHAT_URL` (REST, rutas `/api/chat/...`, y Socket.IO, eventos `nuevo_mensaje`, `error_chat` y `unirse_canal`). No cambiarlo sin adaptar a la vez el servidor del chat y el Organizador. Siempre a través de los Workers (`Config.kt`), nunca a onrender.com.
+1. **Contrato con el servidor:** login en `CONTROL_PEDIDOS_URL/api/bridge/login`, cookie reenviada a `CHAT_URL` (REST, rutas `/api/chat/...`, y Socket.IO, eventos `nuevo_mensaje`, `error_chat`, `unirse_canal`, `avatar_cambiado`, `mensaje_eliminado`, `grupo_cambiado` y `conversacion_oculta`). No cambiarlo sin adaptar a la vez el servidor del chat y el Organizador. Siempre a través de los Workers (`Config.kt`), nunca a onrender.com.
 2. **Seguridad:**
    - Nunca escribir contraseñas, tokens ni claves en el código: el repositorio es **público** y la `.apk` se puede desmontar.
    - Las credenciales de cada persona van cifradas en su móvil (`Credenciales.kt`).
@@ -60,13 +60,13 @@ App Android (Kotlin + Jetpack Compose, minSdk 26, targetSdk 35) con el chat de C
    - El servidor sanea nombres y tipos.
 3. **Actualizaciones:** la app consulta `releases/latest` de este repositorio **sin iniciar sesión**. Por eso:
    - el repositorio nunca puede pasar a privado;
-   - no se borran ni se renombran Releases ni etiquetas;
+   - no se borran ni se renombran Releases ni etiquetas sin que Víctor lo confirme;
    - la etiqueta es `v<versionName>`, con número **par** al final;
    - cada Release lleva la `.apk` y su `.sha256`.
 4. **Firma:** todas las versiones con la misma clave, que está en los secretos `FIRMA_*` del repositorio. Nunca subir un `.jks` ni `firma.properties` (están en `.gitignore`).
 5. **Compilación:** solo a mano, con `.github/workflows/compilar.yml` («solo-descarga» o «borrador»). Nunca publicar una Release directamente desde el workflow.
 6. **Cada entrega:**
-   - `versionName` y `versionCode` en `app/build.gradle.kts`;
+   - `versionName` y `versionCode` en `app/build.gradle.kts` (`versionCode` = versión sin puntos: 1.0.26 → 126);
    - entrada `# vX.Y.Z` arriba en `CHANGELOG.md`;
    - «Versión actual» del README;
    - entrada en el historial compartido (`docs/HISTORIAL_CAMBIOS.md` de Control Pedidos y `HISTORIAL_CAMBIOS.md` del Organizador, componente «Chat móvil»).
